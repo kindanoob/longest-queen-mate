@@ -1,0 +1,19 @@
+name = "queen-mate"
+defaultTargets = ["QueenMate"]
+leanOptions = { weak.linter.unusedVariables = false, weak.linter.deprecated = false }
+
+# the proof, except for the two long computations
+[[lean_lib]]
+name = "QueenMate"
+roots = ["Rules", "White", "Black", "QueenMate"]
+globs = ["Rules", "White.+", "Black.+", "QueenMate"]
+
+# runs the two computations
+[[lean_exe]]
+name = "checks"
+root = "Checks"
+
+# the theorem without conditions; its imports are compiled so that the computations are fast
+[[lean_lib]]
+name = "Final"
+precompileImports = true
