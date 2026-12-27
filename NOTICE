@@ -1,0 +1,19 @@
+The longest queen mate on rectangular boards
+Copyright 2026 Evgenii Pavlov
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This work builds on the following work of others.
+
+1. Left to Solve, https://lefttosolve.com
+   Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+   Apache License, Version 2.0.
+   The definitions in lean/Rules.lean (board, moves, forced mate) are adapted from the formal statement
+   statements/oeis-a225551.lean in https://github.com/lefttosolve2/open-math-agents.
+   The header of that file says: Credit: Sudharsan Rajendiran.
+   Changes: boards with m files and n ranks instead of squares, no Mathlib, different wording of the queen's lines.
+
+2. "A225551: King and Queen versus King", https://github.com/felayerlatos/kqk-a225551
+   Copyright 2026 Dexiu Zhang and contributors.
+   Apache License, Version 2.0.
+   White's half of the proof started from the method of this work. No code was copied from it.
