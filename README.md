@@ -1,5 +1,7 @@
 # The longest queen mate on rectangular boards
 
+[![DOI](https://zenodo.org/badge/github/1514343906.svg)](https://doi.org/10.5281/zenodo.25699970)
+
 White has a king and a queen. Black has only a king. White moves first. How many moves does White need to force mate from the hardest starting position?
 
 On the normal 8×8 board the answer is 10. This repository gives the answer for every board with at least 8 rows and 8 columns. Only White's moves are counted, and there are no draws by repetition or by the 50-move rule.
