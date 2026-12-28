@@ -119,6 +119,4 @@ No. The formula gives the worst case over all legal positions. From other positi
 For squares, no: Dexiu Zhang and Michael Bilenko proved them earlier in December 2026. For boards that are not square, searches on 27 December 2026 found no earlier formula or proof. They covered the web, GitHub, arXiv, Google Scholar, Zenodo, OEIS A225551 and Kotěšovec's booklet *Fairy chess endings on an n×n chessboard* (2013 and 2017). So it is probably the first, but no search can prove that.
 
 **What did the AI do?**
-Claude, an AI model made by Anthropic, found the formula from computed values, worked out the proof, wrote the Lean project and `check.py`, tested them, and drafted these texts.
-
-I chose this problem from a list Claude suggested and decided to publish it. On my own computer I ran the small check and the full Lean check, and both passed.
+See "How AI was used" in [README.md](README.md).

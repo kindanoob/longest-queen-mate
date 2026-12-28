@@ -1,5 +1,7 @@
 # The longest queen mate on rectangular boards
 
+[![DOI](https://zenodo.org/badge/github/1514343906.svg)](https://doi.org/10.5281/zenodo.25699970)
+
 White has a king and a queen. Black has only a king. White moves first. How many moves does White need to force mate from the hardest starting position?
 
 On the normal 8×8 board the answer is 10. This repository gives the answer for every board with at least 8 rows and 8 columns. Only White's moves are counted, and there are no draws by repetition or by the 50-move rule.
@@ -30,7 +32,7 @@ Here ⌊m/2⌋ means m/2 rounded down. These boards need one move more:
 
 For squares this was already known and proved. For boards that are not square, searches on 27 December 2026 found no earlier formula or proof, so this is probably the first.
 
-Claude, an AI model, found the formula and worked out the proof. The proof is written in Lean, so that a computer can check it. No person has reviewed the whole proof yet.
+The proof is written in Lean, so that a computer can check it. No mathematician has reviewed it yet. See "How AI was used" below.
 
 ## Exactly what is proved
 
@@ -125,7 +127,7 @@ What was tested with Lean 4.37.1: `lake build` and `lake build Final` on Linux, 
   | 6×n | n | n = 7 to 31 |
   | 7×n | n + 1 | n = 7 to 27 |
 
-- **No person has reviewed the whole proof.** The first thing to check is whether `lean/Rules.lean` describes chess correctly.
+- **No mathematician has reviewed the proof.** The first thing to check is whether `lean/Rules.lean` describes chess correctly.
 
 ## Files
 
@@ -148,8 +150,15 @@ What was tested with Lean 4.37.1: `lake build` and `lake build Final` on Linux, 
 - **Michael Bilenko** published a separate proof for squares.
 - **Left to Solve** (Guillaume Baud and contributors) published the formal statement for squares, which credits **Sudharsan Rajendiran**. The definitions in `lean/Rules.lean` are adapted from it.
 - **Thotsaporn Thanatipanonda** asked the same kind of question for a rook on m×n boards, long before this.
-- **Claude** (Anthropic's AI model) found the formula for rectangles, worked out the proof and wrote the programs and these texts.
 
 If you know an earlier formula or proof for boards that are not square, please open an issue and I will correct this page.
+
+## How AI was used
+
+This project was developed under my direction with extensive assistance from Claude (Anthropic): finding the formula, drafting the proof, the Lean and Python code, and drafting the texts. OpenAI Codex checked the proof, the programs and the texts, and found mistakes in one picture and in the wording.
+
+I chose the problem, ran `check.py`, `lake build` and `lake exe checks` on my own computer, had the work checked by Codex, and decided what to publish. I reviewed the formal problem statement, code and writeup, and I take full responsibility for this repository.
+
+The theorem for 8 ≤ m ≤ n is mechanically checked by Lean 4 (`lake build`, `lake build Final` and `lake exe checks`). `check.py` separately compares the formula with computed values on 35 boards.
 
 Author: Evgenii Pavlov
