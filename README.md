@@ -2,6 +2,8 @@
 
 [![DOI](https://zenodo.org/badge/github/1514343906.svg)](https://doi.org/10.5281/zenodo.25699970)
 
+This DOI always leads to the newest archived version.
+
 White has a king and a queen. Black has only a king. White moves first. How many moves does White need to force mate from the hardest starting position?
 
 On the normal 8×8 board the answer is 10. This repository gives the answer for every board with at least 8 rows and 8 columns. Only White's moves are counted, and there are no draws by repetition or by the 50-move rule.
@@ -48,8 +50,9 @@ The Lean statement is `longest_mate` in [`lean/Final.lean`](lean/Final.lean). To
 ## What was known before
 
 - Václav Kotěšovec computed square boards, and in 2013 the values were published as [OEIS A225551](https://oeis.org/A225551) together with a conjectured formula, 2n − 3 − ⌊n/2⌋ for n×n boards with n > 8. It gives the same numbers as the formula above.
+- The project [xegtb](https://github.com/farshim/xegtb) computed most square boards up to 60×60 in September 2026 and found the same values.
 - Dexiu Zhang published a [Lean proof for square boards](https://github.com/felayerlatos/kqk-a225551) on 14 December 2026.
-- Michael Bilenko's separate Lean proof for square boards was accepted on [Left to Solve](https://lefttosolve.com/p/oeis-a225551) on 20 December 2026.
+- Michael Bilenko's separate Lean proof for square boards was accepted on [Left to Solve](https://lefttosolve.com/p/oeis-a225551) on 20 December 2026. On 29 December the site was still verifying the formal statement.
 - Thotsaporn Thanatipanonda studied a king and a **rook** against a king on m×n boards: [one starting position on each board](https://arxiv.org/abs/math/0606251) (2006), and [3×n boards, with a conjecture for larger ones](https://arxiv.org/abs/1403.4966) (2014).
 - Eiko Bleicher and Ingo Althöfer [computed](https://althofer.de/chess-kq-kr.pdf) queen against rook on boards up to 16×14 (2012).
 
@@ -112,11 +115,11 @@ lake build Final
 
 This takes about as long as `lake exe checks`. Near the end it lists what the theorem relies on: Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and one `native_decide` entry for each of the two computations.
 
-What was tested with Lean 4.37.1: `lake build` and `lake build Final` on Linux, and `lake build` and `lake exe checks` with the Windows version of Lean. I ran `check.py`, `lake build` and `lake exe checks` on my own Windows PC. All passed, and the two computations took 16 minutes.
+What was tested with Lean 4.37.1: `lake build` and `lake build Final` on Linux, and `lake build` and `lake exe checks` with the Windows version of Lean. I ran `check.py`, `lake build` and `lake exe checks` on my own Windows PC. All passed, and the two computations took 16 minutes. On 29 December 2026 `lake build Final` also passed on Windows, in a check by Claude.
 
 ## Limits
 
-- **The proof trusts Lean's compiler in two places.** The two long computations are run as compiled code (`native_decide`), not in Lean's small trusted core. Everything else is checked by the core. Zhang's proof for squares does not need this extra trust.
+- **The proof trusts Lean's compiler and runtime in two places.** The two long computations are run as compiled code (`native_decide`), not in Lean's small trusted core. This also relies on the C compiler and on Lean's built-in code for large numbers, arrays and parallel tasks. Everything else is checked by the core. Zhang's proof for squares does not need this extra trust.
 - **Boards with fewer than 8 columns are not covered.** The rules of chess are the same there, but the formula does not always hold. These values were computed (`check.py` can repeat this), but nothing here proves that they go on for longer boards:
 
   | Board | Longest mate | Computed for |
@@ -157,8 +160,10 @@ If you know an earlier formula or proof for boards that are not square, please o
 
 This project was developed under my direction with extensive assistance from Claude (Anthropic): finding the formula, drafting the proof, the Lean and Python code, and drafting the texts. OpenAI Codex checked the proof, the programs and the texts, and found mistakes in one picture and in the wording.
 
+After the release of version 1.0.0, Claude checked the whole repository again in a separate session, with its own solver. It reported no error in the mathematics and suggested changes to the wording, which led to version 1.0.1.
+
 I chose the problem, ran `check.py`, `lake build` and `lake exe checks` on my own computer, had the work checked by Codex, and decided what to publish. I reviewed the formal problem statement, code and writeup, and I take full responsibility for this repository.
 
-The theorem for 8 ≤ m ≤ n is mechanically checked by Lean 4 (`lake build`, `lake build Final` and `lake exe checks`). `check.py` separately compares the formula with computed values on 35 boards.
+The theorem for 8 ≤ m ≤ n is mechanically checked by Lean 4. `lake build` proves it on condition that two computations return `true`. `lake build Final` runs them as compiled code and removes the condition. `lake exe checks` runs the same two computations as a normal program. `check.py` separately compares the formula with computed values on 35 boards.
 
 Author: Evgenii Pavlov

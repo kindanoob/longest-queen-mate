@@ -104,7 +104,7 @@ Some data came from other programs: the four fixed sets for a single near edge, 
 ## Questions people may ask
 
 **Is a proof with a computer a real proof?**
-Yes, if you trust the computer part. Here it has two layers. Lean checks the reasoning with a small core that many people use and test. The two long computations also rely on Lean's compiler, and this is stated openly. Anyone can run both again.
+Yes, if you trust the computer part. Here it has two layers. Lean checks the reasoning with a small core that many people use and test. The two long computations also rely on Lean's compiler and runtime, and this is stated openly. Anyone can run both again.
 
 **What if the rules were typed in wrongly?**
 Then the theorem would be about a different game. That is why `lean/Rules.lean` is short and worth reading first. `check.py` helps here, because it has the rules written in another way and in another language, and its values agree with the formula on 35 boards.
