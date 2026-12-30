@@ -162,7 +162,7 @@ This project was developed under my direction with extensive assistance from Cla
 
 After the release of version 1.0.0, Claude checked the whole repository again in a separate session, with its own solver. It reported no error in the mathematics and suggested changes to the wording, which led to version 1.0.1.
 
-I chose the problem, ran `check.py`, `lake build` and `lake exe checks` on my own computer, had the work checked by Codex, and decided what to publish. I reviewed the formal problem statement, code and writeup, and I take full responsibility for this repository.
+I chose the problem, ran `check.py`, `lake build` and `lake exe checks` on my own computer, had the work checked by Codex, and decided what to publish. I read the formal problem statement and the proof, and I looked through the code. I did not verify every step of the proof myself. I take full responsibility for this repository.
 
 The theorem for 8 ≤ m ≤ n is mechanically checked by Lean 4. `lake build` proves it on condition that two computations return `true`. `lake build Final` runs them as compiled code and removes the condition. `lake exe checks` runs the same two computations as a normal program. `check.py` separately compares the formula with computed values on 35 boards.
 
